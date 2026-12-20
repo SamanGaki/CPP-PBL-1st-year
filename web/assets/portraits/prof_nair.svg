@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280">
+  <defs>
+    <linearGradient id="nrbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2112"/><stop offset="1" stop-color="#0d0b10"/>
+    </linearGradient>
+    <radialGradient id="nrhalo" cx="50%" cy="38%" r="55%">
+      <stop offset="0" stop-color="#d4a353" stop-opacity=".30"/><stop offset="1" stop-color="#d4a353" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nrvig" cx="50%" cy="45%" r="75%">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/>
+    </radialGradient>
+    <linearGradient id="nrblind" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd890" stop-opacity=".16"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="nrgrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/>
+    </filter>
+    <filter id="nrsoft"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <clipPath id="nrclip"><rect width="240" height="280"/></clipPath>
+  </defs>
+  <g clip-path="url(#nrclip)">
+  <rect width="240" height="280" fill="url(#nrbg)"/>
+  <!-- venetian blind light -->
+  <g transform="skewY(-14)" opacity=".9">
+    <rect x="-20" y="20" width="300" height="8" fill="url(#nrblind)"/><rect x="-20" y="42" width="300" height="8" fill="url(#nrblind)"/><rect x="-20" y="64" width="300" height="8" fill="url(#nrblind)"/><rect x="-20" y="86" width="300" height="8" fill="url(#nrblind)"/><rect x="-20" y="108" width="300" height="8" fill="url(#nrblind)"/><rect x="-20" y="130" width="300" height="8" fill="url(#nrblind)"/><rect x="-20" y="152" width="300" height="8" fill="url(#nrblind)"/><rect x="-20" y="174" width="300" height="8" fill="url(#nrblind)"/><rect x="-20" y="196" width="300" height="8" fill="url(#nrblind)"/><rect x="-20" y="218" width="300" height="8" fill="url(#nrblind)"/>
+  </g>
+  <rect width="240" height="280" fill="url(#nrhalo)"/>
+  
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 2.2;0 0" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+    <linearGradient id="nrcl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a2d"/><stop offset="1" stop-color="#17101a"/></linearGradient>
+    <path d="M22 280 C30 212 72 194 120 194 C168 194 210 212 218 280 Z" fill="url(#nrcl)"/>
+    <path d="M22 280 C30 212 72 194 120 194 C168 194 210 212 218 280 Z" fill="none" stroke="#d4a353" stroke-width="1.6" opacity=".55"/>
+    
+    <path d="M90 196 L120 270 L150 196Z" fill="#e7e1d3"/>
+    <path d="M104 196 L120 232 L136 196Z" fill="#7b1f2a"/>
+    <path d="M115 214 L120 280 L125 214Z" fill="#5b1520"/>
+    <path d="M66 204 L104 196 L120 270 L84 280Z" fill="#241a1d"/><path d="M174 204 L136 196 L120 270 L156 280Z" fill="#241a1d"/>
+    <path d="M66 204 L84 280" stroke="#d4a353" stroke-width="1.4" opacity=".6"/><path d="M174 204 L156 280" stroke="#d4a353" stroke-width="1.4" opacity=".6"/>
+    <circle cx="170" cy="228" r="5" fill="#d4a353"/><path d="M165 228 h10" stroke="#7c5619"/>
+    <rect x="62" y="226" width="22" height="3" fill="#d4a353" opacity=".8" transform="rotate(-12 62 226)"/>
+    
+  </g><rect x="106" y="160" width="28" height="40" rx="9" fill="#b88664"/>
+  <path d="M106 176 Q120.0 198 134 176 L134 200 L106 200Z" fill="#000" opacity=".28"/>
+  <radialGradient id="nrskin" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#d2a483"/><stop offset=".7" stop-color="#b88664"/><stop offset="1" stop-color="#7e5640"/></radialGradient>
+  <g>
+  <ellipse cx="79" cy="128" rx="7" ry="11" fill="#b88664"/><ellipse cx="161" cy="128" rx="7" ry="11" fill="#b88664"/>
+  <ellipse cx="120" cy="124" rx="42" ry="50" fill="url(#nrskin)"/>
+  </g>
+  <path d="M76 114 C74 66 100 58 124 58 C150 58 168 72 164 114 C156 94 142 86 120 86 C98 86 84 96 76 114Z" fill="url(#nrhair)"/>
+  <linearGradient id="nrhair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d0da"/><stop offset="1" stop-color="#6c7686"/></linearGradient>
+  <path d="M80 112 C78 128 80 138 84 146 L88 130Z" fill="#9aa4b3"/><path d="M160 112 C162 128 160 138 156 146 L152 130Z" fill="#9aa4b3"/>
+  <!-- wrinkles -->
+  <path d="M92 98 Q120 90 148 98" fill="none" stroke="#7e5640" stroke-width="1.2" opacity=".45"/>
+  <path d="M98 160 Q108 170 120 171 Q132 170 142 160" fill="none" stroke="#7e5640" stroke-width="1.2" opacity=".35"/>
+  <path d="M91 136 Q96 146 104 150 M149 136 Q144 146 136 150" fill="none" stroke="#7e5640" stroke-width="1.4" opacity=".4"/>
+  
+  <path d="M88 110 Q100 106 113 111" fill="none" stroke="#17100f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M127 111 Q140 106 152 110" fill="none" stroke="#17100f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 126 Q116 142 113 146 Q120 150 128 146" fill="none" stroke="#7e5640" stroke-width="2" opacity=".8" stroke-linecap="round"/>
+  <ellipse cx="96" cy="146" rx="9" ry="6" fill="#b97a68" opacity=".16"/><ellipse cx="144" cy="146" rx="9" ry="6" fill="#b97a68" opacity=".16"/>
+  <path d="M106 154 L134 153" fill="none" stroke="#6b3b33" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M110 157 Q120 160 130 157" fill="none" stroke="#fff" stroke-width="1" opacity=".08"/>
+  
+  <ellipse cx="102" cy="122" rx="10.8" ry="7.9" fill="#7e5640" opacity=".35"/>
+  <ellipse cx="102" cy="122" rx="6.8" ry="3.9" fill="#e9edf2"/>
+  <circle cx="102" cy="122.3" r="3.4" fill="#22303c"/>
+  <circle cx="102" cy="122.3" r="1.5" fill="#05070a"/>
+  <circle cx="100.8" cy="120.8" r="1" fill="#fff" opacity=".85"/>
+  <ellipse cx="102" cy="118.1" rx="7.8" ry="0" fill="#b88664">
+    <animate attributeName="ry" values="0;0;5.4;0;0" keyTimes="0;.92;.95;.98;1" dur="7s" begin="0.5s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="118.1;118.1;122;118.1;118.1" keyTimes="0;.92;.95;.98;1" dur="7s" begin="0.5s" repeatCount="indefinite"/>
+  </ellipse>
+  <path d="M94.2 121.5 Q102 114.89999999999999 109.8 121.5" fill="none" stroke="#1a1214" stroke-width="1.6" stroke-linecap="round"/>
+  
+  <ellipse cx="138" cy="122" rx="10.8" ry="7.9" fill="#7e5640" opacity=".35"/>
+  <ellipse cx="138" cy="122" rx="6.8" ry="3.9" fill="#e9edf2"/>
+  <circle cx="138" cy="122.3" r="3.4" fill="#22303c"/>
+  <circle cx="138" cy="122.3" r="1.5" fill="#05070a"/>
+  <circle cx="136.8" cy="120.8" r="1" fill="#fff" opacity=".85"/>
+  <ellipse cx="138" cy="118.1" rx="7.8" ry="0" fill="#b88664">
+    <animate attributeName="ry" values="0;0;5.4;0;0" keyTimes="0;.92;.95;.98;1" dur="7s" begin="0.54s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="118.1;118.1;122;118.1;118.1" keyTimes="0;.92;.95;.98;1" dur="7s" begin="0.54s" repeatCount="indefinite"/>
+  </ellipse>
+  <path d="M130.2 121.5 Q138 114.89999999999999 145.8 121.5" fill="none" stroke="#1a1214" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="87" y="112" width="31" height="19" rx="3" fill="#d4a353" opacity=".06" stroke="#d4a353" stroke-width="2.2"/>
+  <rect x="122" y="112" width="31" height="19" rx="3" fill="#d4a353" opacity=".06" stroke="#d4a353" stroke-width="2.2"/>
+  <line x1="118" y1="120" x2="122" y2="120" stroke="#d4a353" stroke-width="2"/>
+  <path d="M92 116 L104 116" stroke="#fff" stroke-width="1.4" opacity=".4"/>
+  <path d="M153 135 Q160 128 164 120" stroke="#d4a353" stroke-width="1.2" fill="none" opacity=".5"/>
+  <rect width="240" height="280" fill="url(#nrvig)"/>
+  <rect width="240" height="280" filter="url(#nrgrain)"/>
+  </g>
+</svg>

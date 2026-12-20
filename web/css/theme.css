@@ -1,0 +1,107 @@
+/* =========================================================
+   ASHEN HOURS — design tokens, base, global atmosphere
+   ========================================================= */
+:root {
+  --bg-deep: #07090e;
+  --bg-panel: rgba(16, 21, 31, 0.88);
+  --bg-panel-solid: #101520;
+  --bg-elevated: #182030;
+  --bg-hover: #212c40;
+  --border-subtle: #263146;
+  --border-strong: #3d4d68;
+
+  --text-main: #e8edf5;
+  --text-muted: #9aa8bd;
+  --text-dim: #6b7a90;
+
+  --amber: #e0ac5b;
+  --amber-bright: #ffd27f;
+  --amber-soft: rgba(224, 172, 91, 0.16);
+  --cyan: #62d0c3;
+  --cyan-soft: rgba(98, 208, 195, 0.15);
+  --crimson: #e2554f;
+  --crimson-soft: rgba(226, 85, 79, 0.17);
+  --violet: #a894ff;
+  --emerald: #55c28f;
+  --paper: #e9dfc8;
+  --paper-ink: #2c2418;
+
+  --font-serif: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Segoe UI", "Helvetica Neue", system-ui, Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "Courier New", monospace;
+  --font-hand: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+
+  --radius: 10px;
+  --shadow: 0 14px 38px rgba(0, 0, 0, 0.6);
+  --glow-amber: 0 0 22px rgba(224, 172, 91, 0.35);
+  --glow-cyan: 0 0 22px rgba(98, 208, 195, 0.35);
+  --ease: cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+body::before {
+  /* deep ambient colour wash behind everything */
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(60, 90, 130, 0.22), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(120, 70, 40, 0.16), transparent 50%),
+    var(--bg-deep);
+  z-index: -3;
+}
+
+.hidden { display: none !important; }
+.mono { font-family: var(--font-mono); }
+.serif { font-family: var(--font-display); }
+.amber { color: var(--amber); }
+.cyan { color: var(--cyan); }
+.crimson { color: var(--crimson); }
+.muted { color: var(--text-muted); }
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.main-stage {
+  flex: 1;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 22px 40px;
+  position: relative;
+}
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #3a4b66 transparent; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: #34445f; border-radius: 9px; }
+
+::selection { background: rgba(224, 172, 91, 0.35); }
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

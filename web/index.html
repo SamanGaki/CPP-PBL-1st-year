@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashen Hours — Case of the Midnight Lab</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/views.css" />
+  <link rel="stylesheet" href="css/panels.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+</head>
+<body>
+  <!-- ambient layers: weather canvas, vignette, film grain, flash -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div id="fx-vignette" class="fx-vignette" aria-hidden="true"></div>
+  <div id="fx-grain" class="fx-grain" aria-hidden="true"></div>
+  <div id="fx-flash" class="fx-flash" aria-hidden="true"></div>
+
+  <div id="app" class="app-shell">
+    <!-- Top HUD (shown during EXPLORING) -->
+    <header id="hud-bar" class="hud-bar hidden">
+      <div class="hud-row hud-row-top">
+        <div class="hud-left">
+          <div class="hud-badge" aria-hidden="true"><span>AH</span></div>
+          <div class="hud-title-group">
+            <strong id="hud-location-name">Neuro-Signals Lab 302</strong>
+            <small id="hud-location-sub">Faraday Wing, 3rd Floor</small>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-chip" title="Campus clock — time passes as you investigate">
+            <span class="hud-chip-icon" id="hud-clock-icon"></span>
+            <span class="hud-chip-body">
+              <span class="stat-label">CAMPUS CLOCK</span>
+              <span id="hud-clock" class="stat-val mono">11:45 PM</span>
+            </span>
+          </div>
+          <button id="btn-credits-log" class="hud-chip hud-chip-btn" title="Open credits ledger">
+            <span class="hud-chip-icon" id="hud-credits-icon"></span>
+            <span class="hud-chip-body">
+              <span class="stat-label">CREDITS</span>
+              <span id="hud-credits" class="stat-val mono amber">100</span>
+            </span>
+          </button>
+          <div class="hud-chip" title="Clues discovered">
+            <span class="hud-ring" id="hud-clue-ring"><svg viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-fg" id="hud-clue-ring-fg" cx="18" cy="18" r="15"/></svg></span>
+            <span class="hud-chip-body">
+              <span class="stat-label">CLUES</span>
+              <span id="hud-clues" class="stat-val mono cyan">0/25</span>
+            </span>
+          </div>
+          <button id="btn-help" class="icon-btn" title="Help &amp; tutorial (?)" aria-label="Help"></button>
+          <button id="btn-pause" class="icon-btn" title="Pause (Esc)" aria-label="Pause"></button>
+        </div>
+      </div>
+
+      <div class="hud-row hud-row-bottom">
+        <nav class="hud-tabs" aria-label="Investigation Views">
+          <button class="tab-btn active" data-tab="room"><i data-icon="room"></i><span>Room</span><kbd>1</kbd></button>
+          <button class="tab-btn" data-tab="map"><i data-icon="map"></i><span>Map</span><kbd>2</kbd></button>
+          <button class="tab-btn" data-tab="suspects"><i data-icon="people"></i><span>Suspects</span><kbd>3</kbd><b class="tab-badge hidden"></b></button>
+          <button class="tab-btn" data-tab="evidence"><i data-icon="evidence"></i><span>Evidence</span><kbd>4</kbd><b class="tab-badge hidden"></b></button>
+          <button class="tab-btn" data-tab="board"><i data-icon="board"></i><span>Board</span><kbd>5</kbd><b class="tab-badge hidden"></b></button>
+          <button class="tab-btn" data-tab="forensics"><i data-icon="flask"></i><span>Forensics</span><kbd>6</kbd><b class="tab-badge hidden"></b></button>
+          <button class="tab-btn" data-tab="notebook"><i data-icon="notebook"></i><span>Notebook</span><kbd>7</kbd><b class="tab-badge hidden"></b></button>
+        </nav>
+
+        <div class="hud-actions">
+          <button id="btn-open-desktop" class="btn btn-sm"><i data-icon="monitor"></i>Lab OS</button>
+          <button id="btn-open-confront" class="btn btn-sm btn-cyan"><i data-icon="bolt"></i>Confront</button>
+          <button id="btn-open-accuse" class="btn btn-sm btn-primary"><i data-icon="gavel"></i>Accuse</button>
+          <button id="btn-open-save" class="btn btn-sm"><i data-icon="save"></i>Save</button>
+        </div>
+      </div>
+
+      <div class="hud-progress" aria-hidden="true"><span id="hud-night-bar"></span></div>
+    </header>
+
+    <!-- Twist Alert Banner -->
+    <div id="twist-banner" class="twist-banner hidden">
+      <span class="twist-icon" data-icon="alert"></span>
+      <span><strong>SUSPECT ALERT:</strong> Campus Security flagged your Ethics Badge #ETH-07 on Solvent Order #409. Security Room is suspended!</span>
+      <button id="btn-clear-name" class="btn btn-sm btn-danger">Clear My Name</button>
+    </div>
+
+    <!-- Feedback strip + guidance -->
+    <div id="feedback-bar" class="feedback-bar hidden">
+      <span class="fb-icon" data-icon="chat"></span>
+      <span id="feedback-text">Ready.</span>
+      <span id="credit-toast" class="credit-toast hidden"></span>
+    </div>
+    <div id="hint-bar" class="hint-bar hidden">
+      <span class="hint-bulb" data-icon="bulb"></span>
+      <span id="hint-text"></span>
+      <button id="hint-go" class="btn btn-sm btn-ghost hidden"></button>
+    </div>
+
+    <!-- Main dynamic viewport -->
+    <main id="main-stage" class="main-stage"></main>
+
+    <!-- Modal container (Save/Load, Settings, Controls, Credits, Confront, Accuse, Lab OS) -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-content" class="modal-card"></div>
+    </div>
+  </div>
+
+  <!-- notification stack, scene cards, tutorial -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  <div id="scene-card" class="scene-card hidden" aria-hidden="true"></div>
+  <div id="fade-curtain" class="fade-curtain" aria-hidden="true"></div>
+  <div id="tutorial-layer" class="tutorial-layer hidden"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui_state.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/typewriter.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/tutorial.js"></script>
+  <script src="js/render_menu.js"></script>
+  <script src="js/render_explore.js"></script>
+  <script src="js/render_dialogue.js"></script>
+  <script src="js/render_notebook.js"></script>
+  <script src="js/render_deduction.js"></script>
+  <script src="js/render_puzzles.js"></script>
+  <script src="js/render_modals.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
