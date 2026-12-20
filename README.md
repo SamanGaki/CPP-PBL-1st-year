@@ -9,7 +9,7 @@ A single-player, offline psychological mystery set at **Ravencrest University**.
 
 | Platform | Command |
 |---|---|
-| Windows (MinGW g++) | double-click `run_windows.bat` |
+| Windows (MinGW g++) | double-click `.\run_windows.bat` |
 | Linux / macOS | `./run_linux_mac.sh` (or `make run`) |
 | CMake | `cmake -B build-cmake && cmake --build build-cmake` then run `build/ashen_hours` |
 
